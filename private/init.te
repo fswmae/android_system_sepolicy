@@ -889,3 +889,6 @@ neverallow { domain -init } keystore_listen_prop:property_service set;
 
 # Only init can set ro.init.mnt_ns.count
 neverallow { domain -init } init_mnt_ns_prop:property_service set;
+
+# init relabels a /data media dir at boot; benign, one-shot
+dontaudit init media_userdir_file:dir relabelfrom;

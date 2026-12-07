@@ -220,3 +220,7 @@ neverallow kernel self:global_capability_class_set { dac_override dac_read_searc
 
 # Nobody should be ptracing kernel threads
 neverallow * kernel:process ptrace;
+
+# krfcommd (Qualcomm kernel daemon) probes net_bind_service once;
+# no consumer function uses it. Benign, one-shot.
+dontaudit kernel self:capability net_bind_service;

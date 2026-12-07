@@ -1,0 +1,4 @@
+# Promoted from private/system_suspend.te: vendor policy must be able to
+# reference this domain (the keymint-HAL dontaudit lives in the device stack).
+# Declaration only; every rule stays in private.
+type system_suspend, domain, coredomain, system_suspend_server, system_suspend_internal_server;

@@ -1968,3 +1968,14 @@ set_prop(system_server, thermal_profile_prop)
 # wrapfd device node and the wrapfds.
 neverallowxperm system_server wrapfd_device:chr_file ioctl ~{ WRAPFD_DEV_IOC_WRAP };
 neverallowxperm system_server system_server_wrapfd:anon_inode ioctl ~{ dma_buf_ioctls wrapfd_ioctls };
+
+
+
+# The PixelOS PIF/SpoofManager probes a few vendor props that have no
+# specific mapping (vendor_default_prop); property.te:353 neverallows system_server
+# reading them. The probes fail exactly as they do today; suppress the log.
+dontaudit system_server vendor_default_prop:file { read open getattr map };
+
+# system_server stats /data/adb (a root-solution dir) once at boot;
+# the dir does not exist on a clean device. Benign, one-shot.
+dontaudit system_server adb_data_file:dir { getattr search open read };

@@ -379,3 +379,6 @@ set_prop(vendor_init, usb_userspace_aoa_enabled_prop)
 
 # Allow vendor init to read thermal profile properties
 get_prop(vendor_init, thermal_profile_prop)
+
+# vendor_init reads the VTS status property at boot
+get_prop(vendor_init, vts_status_prop)

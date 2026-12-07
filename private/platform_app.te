@@ -15,3 +15,13 @@ platform_app_domain(platform_app)
 
 # Allow SystemUI to query desktop top-level Bluetooth status
 get_prop(platform_app, settings_config_prop)
+# Allow the platform RKP app (com.android.rkpdapp, platform_app) to
+# read the remote-provisioning property (remote_prov_prop).
+allow platform_app remote_prov_prop:file { read open getattr map };
+
+# The RKP app probes the RKP HAL service at boot; hal_keymint.te neverallows
+# app domains from finding it, so the probe can never succeed. The app is inert
+# on consumer devices; suppress the retry-loop denial log (QSPM pattern).
+dontaudit platform_app hal_remotelyprovisionedcomponent_service:service_manager find;
+
+

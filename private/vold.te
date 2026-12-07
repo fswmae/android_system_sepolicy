@@ -505,3 +505,6 @@ neverallow vold fsck_exec:file execute_no_trans;
 neverallow { domain -init } vold:process { transition dyntransition };
 neverallow vold *:process ptrace;
 neverallow vold *:rawip_socket *;
+
+# vold scans an efs-labeled partition root at boot; benign
+dontaudit vold efs_file:dir { read open getattr search };
